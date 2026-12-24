@@ -1,0 +1,45 @@
+骷髅王子（Dokuro）简体中文汉化 + 键位调整 + 1080p 补丁 v1.0.0
+================================================================
+
+适用：Steam 版 Dokuro（骷髅王子），Unity 4.2.1f4，原版未打补丁。
+
+【安装】
+1. 把本压缩包完整解压到游戏根目录（与 main.exe 同一层），会得到 _mod\ 文件夹。
+2. 双击运行 _mod\安装汉化补丁.bat。首次运行会自动把 3 个原版文件备份到 _mod\backup_original\。
+3. 运行 main.exe 开始游戏（补丁已生效）。
+
+如果之前已装过旧补丁，请先运行 _mod\恢复原版.bat，再按上面步骤安装。
+
+【还原原版】
+双击 _mod\恢复原版.bat（删除 DokuroKeys.dll 并恢复文本、键位、分辨率）。
+若备份丢失，可在 Steam 中对游戏执行“验证游戏文件的完整性”。
+
+【补丁内容】
+- 简体中文：316 条文本中的 315 条（1 条无需翻译），中文字体重建（1024×1024 图集，微软雅黑字形）。
+- 1080p：窗口模式分辨率由 960×544 改为 1920×1080。
+- 默认键位：移动 W/A/S/D，跳跃 空格，攻击/互动 Q，拿道具/抱公主 F，
+  变身（骷髅/王子）Tab，暂停 Esc，屏幕粉笔输入 鼠标左键。
+- 游戏内键位设置：暂停菜单右下角「?」→「键位设置」→ 点一行后按新键即可改键；
+  冲突自动互换，「恢复默认」「返回」；配置保存在 _mod\keymap.cfg（删除可恢复默认）。
+
+【文件与哈希（SHA256）】
+在游戏根目录用 PowerShell 可核对：
+  Get-FileHash main_Data\Managed\Assembly-CSharp.dll -Algorithm SHA256
+  Get-FileHash main_Data\Managed\DokuroKeys.dll -Algorithm SHA256
+  Get-FileHash main_Data\mainData -Algorithm SHA256
+  Get-FileHash main_Data\sharedassets0.assets -Algorithm SHA256
+
+  Assembly-CSharp.dll    889856  F402D92D2F3E41FBB85878A76BE7A8902F1857D162D29035378F964D52524EE1
+  DokuroKeys.dll          14848  AE4038E8715EAB98007B965B38A971984D047DB816F1AB09EAF3FBAA18047DD4
+  mainData                24352  33C32857D21C80EC97BD12CFE38CA2426EDC24078C7D7B2D9DA803F516784EC8
+  sharedassets0.assets  5800528  356EC275D02B3F758AE008329105F1575E386190725D47EA8FC1DC462CE798DF
+
+【已知限制】
+- 暂停菜单的「操作方法」插图是原版烘焙美术（旧键位示意），无法通过文本补丁改动；
+  实际生效键位以「键位设置」界面与 _mod\keymap.cfg 为准。
+- 1-1 开局尝试 Tab 变身未触发（原版 / 同样未触发，应为关卡流程条件所致），映射逻辑与原版一致。
+
+【版权】
+本补丁为同人汉化/改进，仅供个人学习与自用；Dokuro 及其美术、文本、角色、商标归
+Game Arts / GungHo 等原权利人所有。请支持正版。
+源码（补丁生成器，不含游戏文件）：https://github.com/3090808001/dokuro-zh-patch

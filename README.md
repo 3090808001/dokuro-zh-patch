@@ -23,7 +23,18 @@
 
 ## 使用方法
 
-### 前置要求
+### 方式一：直接下载 Release 安装（推荐，最省事）
+
+1. 打开 [Releases](https://github.com/3090808001/dokuro-zh-patch/releases)，下载最新 `dokuro-zh-patch-v1.0.0.zip`。
+2. 把压缩包**完整解压到游戏根目录**（与 `main.exe` 同一层），会多出 `_mod\` 文件夹和 `使用说明.txt`。
+3. 双击运行 `_mod\安装汉化补丁.bat`（首次安装会自动把 3 个原版文件备份到 `_mod\backup_original\`）。
+4. 运行 `main.exe` 开始游戏。
+
+还原原版：双击 `_mod\恢复原版.bat`。若备份丢失，可在 Steam 中“验证游戏文件的完整性”。
+
+> Release 中的 `_mod\patched\` 是构建好的修改版游戏文件（`Assembly-CSharp.dll`、`DokuroKeys.dll`、`mainData`、`sharedassets0.assets`），仅供个人自用；仓库正文不包含这些文件，想自己生成请看方式二。
+
+### 方式二：从源码重建并安装（自备工具链）
 
 - Windows 10/11，Steam 正版 Dokuro（未打补丁；若已打过本补丁，先运行 `_mod\恢复原版.bat`）
 - .NET Framework 4.x（Windows 自带 `csc.exe`；键位界面库用 3.5 的 `csc.exe`，缺失时自动回退）
@@ -69,11 +80,12 @@ powershell -ExecutionPolicy Bypass -File scripts\build_patch.ps1 -GameDir "F:\St
 - 暂停菜单里的「操作方法」页是**烘焙在图片里的原版美术**（旧键位示意图）。文字标签已被汉化，但键帽图案仍是原版；实际生效键位以「键位设置」界面和 `keymap.cfg` 为准。
 - 本补丁只覆盖简体中文（对应游戏语言选项中的第 1 项），不会破坏其他语言分支。
 - 字体使用系统自带微软雅黑离线渲染为位图，不随仓库分发字体文件；换字体可改 `tools/build_font.py` 顶部 `YH` 与 `EM`。
-- 参考构建产物的哈希（可用于核对构建结果）：
-  - `Assembly-CSharp.dll` 889,856 字节
-  - `DokuroKeys.dll` 14,848 字节
-  - `mainData` 24,352 字节
-  - `sharedassets0.assets` 5,800,528 字节
+- 参考构建产物的大小（用于核对构建结果）：
+  - `Assembly-CSharp.dll` 889,856 字节　SHA256 `F402D92D2F3E41FBB85878A76BE7A8902F1857D162D29035378F964D52524EE1`
+  - `DokuroKeys.dll` 14,848 字节　SHA256 `AE4038E8715EAB98007B965B38A971984D047DB816F1AB09EAF3FBAA18047DD4`
+  - `mainData` 24,352 字节　SHA256 `33C32857D21C80EC97BD12CFE38CA2426EDC24078C7D7B2D9DA803F516784EC8`
+  - `sharedassets0.assets` 5,800,528 字节　SHA256 `356EC275D02B3F758AE008329105F1575E386190725D47EA8FC1DC462CE798DF`
+  - （`DokuroKeys.dll` 每次重新编译程序集 MVID 不同，哈希可能变化，功能等价）
 
 ## 仓库结构
 
@@ -82,6 +94,7 @@ scripts/
   build_patch.ps1        一键构建并安装（主入口）
   build_patch.bat        双击包装
   安装汉化补丁.bat / 恢复原版.bat   构建后复制到 <游戏目录>\_mod\ 使用
+  release/               Release 压缩包使用的安装/还原脚本与使用说明.txt
 src/
   DokuroKeys/DokuroKeys.cs   键位设置界面（IMGUI）+ 输入映射 Hub（C# 3，.NET 3.5）
   InjectKeysUI.cs            Mono.Cecil 注入器：注入 Hub.Open / 改写 Ui_Pause::updateKey / 拦截 zzz 输入
