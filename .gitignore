@@ -1,0 +1,8 @@
+# build output
+build/
+*.exe
+*.pdb
+__pycache__/
+*.pyc
+# local keymap / logs
+keymap.cfg
